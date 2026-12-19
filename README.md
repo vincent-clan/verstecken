@@ -72,11 +72,13 @@ The release binary is `target/release/verstecken-studio` (`.exe` on Windows). Th
 painted from the same Lumen Bloom generator as the carriers.
 
 Prebuilt desktop archives for Windows x86_64, Linux x86_64, and macOS (universal `.app`) are
-built by the [Desktop build workflow](https://github.com/vincent-clan/verstecken/actions/workflows/desktop.yml),
-triggered by pushes to the `release` branch (or manually via `workflow_dispatch`), and uploaded as
-downloadable artifacts. Pushing a `v*` tag also publishes them to
-[GitHub Releases](https://github.com/vincent-clan/verstecken/releases) together with `SHA256SUMS.txt`.
-The macOS app is ad-hoc signed, not notarized — on first launch, right-click it and choose **Open**.
+built by the [Desktop build workflow](https://github.com/vincent-clan/verstecken/actions/workflows/desktop.yml).
+Pushing to the `release` branch (or a `v*` tag) builds them and publishes them to
+[GitHub Releases](https://github.com/vincent-clan/verstecken/releases) with `SHA256SUMS.txt`; the
+`release` branch derives its tag as `v<version>` from `Cargo.toml` (currently `v0.1.0`). Every run
+also uploads the archives as workflow artifacts, and `workflow_dispatch` builds them without
+publishing a release. The macOS app is ad-hoc signed, not notarized — on first launch, right-click
+it and choose **Open**.
 
 ### Command line
 

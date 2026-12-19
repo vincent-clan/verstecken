@@ -1340,8 +1340,14 @@ impl VersteckenApp {
     fn draw_footer(&self, ui: &mut Ui) {
         let text = pick(
             self.lang,
-            "Locally processed  ·  lossless PNG only  ·  Verstecken v0.1.0",
-            "全程本地处理  ·  仅支持无损 PNG  ·  Verstecken v0.1.0",
+            concat!(
+                "Locally processed  ·  lossless PNG only  ·  Verstecken v",
+                env!("CARGO_PKG_VERSION")
+            ),
+            concat!(
+                "全程本地处理  ·  仅支持无损 PNG  ·  Verstecken v",
+                env!("CARGO_PKG_VERSION")
+            ),
         );
         let avail = ui.available_width();
         let galley = ui

@@ -60,9 +60,11 @@ cargo run --release -p verstecken-app --features native --bin verstecken-studio
 
 桌面版归档（Windows x86_64、Linux x86_64、macOS universal `.app`）由
 [Desktop build 工作流](https://github.com/vincent-clan/verstecken/actions/workflows/desktop.yml) 构建：
-推送到 `release` 分支（或手动 `workflow_dispatch`）会触发构建并上传可下载的归档产物；
-推送 `v*` 标签时会同时发布到 [GitHub Releases](https://github.com/vincent-clan/verstecken/releases)，
-并附带 `SHA256SUMS.txt`。macOS 应用仅做 ad-hoc 签名、未公证，首次打开请右键选择“打开”。
+推送到 `release` 分支（或 `v*` 标签）会触发构建并发布到
+[GitHub Releases](https://github.com/vincent-clan/verstecken/releases)，附带 `SHA256SUMS.txt`；
+`release` 分支会根据 `Cargo.toml` 中的版本生成 `v<版本>` 标签（当前为 `v0.1.0`）。
+每次运行也会上传可下载的归档产物，`workflow_dispatch` 仅构建、不发布 Release。
+macOS 应用仅做 ad-hoc 签名、未公证，首次打开请右键选择“打开”。
 
 ### 命令行
 
