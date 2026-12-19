@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  fmt:
+    name: rustfmt
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - run: cargo fmt --all -- --check
+
+  core-cli:
+    name: core + CLI (Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: core-cli
+      - name: Unit and round-trip tests
+        run: cargo test -p verstecken-core -p verstecken-cli
+      - name: Clippy
+        run: cargo clippy -p verstecken-core -p verstecken-cli --all-targets -- -D warnings
+
+  native:
+    name: native studio (Windows)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: native-studio
+      - name: Studio tests
+        run: cargo test -p verstecken-app --features native
+      - name: Clippy
+        run: cargo clippy -p verstecken-app --features native --all-targets -- -D warnings
+      - name: Release build
+        run: cargo build --release -p verstecken-app --features native --bin verstecken-studio
+
+  web:
+    name: web build (WASM)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: wasm
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: trunk@0.22.2, wasm-bindgen-cli@0.2.130
+      - name: WASM check
+        run: cargo check -p verstecken-app --lib --target wasm32-unknown-unknown
+      - name: Static build
+        run: trunk build --release
+      - name: Upload dist
+        uses: actions/upload-artifact@v4
+        with:
+          name: verstecken-web-dist
+          path: dist
+          if-no-files-found: error

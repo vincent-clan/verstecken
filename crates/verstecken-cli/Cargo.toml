@@ -1,0 +1,16 @@
+[package]
+name = "verstecken-cli"
+description = "Command-line tool for hiding and revealing files in Lumen Bloom artwork."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "verstecken"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive", "env"] }
+verstecken-core.workspace = true

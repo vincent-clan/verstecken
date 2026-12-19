@@ -1,0 +1,6 @@
+/target
+/dist
+/.tools
+/.preview
+.DS_Store
+Thumbs.db

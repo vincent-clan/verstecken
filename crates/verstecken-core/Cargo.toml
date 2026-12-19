@@ -1,0 +1,18 @@
+[package]
+name = "verstecken-core"
+description = "File steganography in procedural verstecken artwork: format, crypto, pixel embedding, and PNG I/O."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+argon2 = { version = "0.5", default-features = false, features = ["alloc"] }
+blake3 = { version = "1", default-features = false, features = ["std"] }
+chacha20poly1305 = { version = "0.10", default-features = false, features = ["alloc"] }
+getrandom = { version = "0.2", features = ["js"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+thiserror = "2"
+web-time = "1"
+zeroize = "1"
+
