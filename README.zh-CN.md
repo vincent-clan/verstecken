@@ -59,10 +59,10 @@ cargo run --release -p verstecken-app --features native --bin verstecken-studio
 产物为 `target/release/verstecken-studio`（Windows 下带 `.exe`）。窗口图标同样由 Lumen Bloom 生成器现场绘制。
 
 桌面版归档（Windows x86_64、Linux x86_64、macOS universal `.app`）由
-[Desktop build 工作流](https://github.com/vincent-clan/verstecken/actions/workflows/desktop.yml) 构建。
-推送 `v*` 标签时会自动发布到 [GitHub Releases](https://github.com/vincent-clan/verstecken/releases)，
-并附带 `SHA256SUMS.txt`；每次工作流运行也都可以直接下载归档产物。macOS 应用仅做 ad-hoc 签名、未公证，
-首次打开请右键选择“打开”。
+[Desktop build 工作流](https://github.com/vincent-clan/verstecken/actions/workflows/desktop.yml) 构建：
+推送到 `release` 分支（或手动 `workflow_dispatch`）会触发构建并上传可下载的归档产物；
+推送 `v*` 标签时会同时发布到 [GitHub Releases](https://github.com/vincent-clan/verstecken/releases)，
+并附带 `SHA256SUMS.txt`。macOS 应用仅做 ad-hoc 签名、未公证，首次打开请右键选择“打开”。
 
 ### 命令行
 
