@@ -9,6 +9,7 @@
 [在线使用](https://vincent-clan.github.io/verstecken/) · [English](README.md) · [命令行](#命令行) · [格式与安全](#格式与安全)
 
 [![CI](https://github.com/vincent-clan/verstecken/actions/workflows/ci.yml/badge.svg)](https://github.com/vincent-clan/verstecken/actions/workflows/ci.yml)
+[![Desktop](https://github.com/vincent-clan/verstecken/actions/workflows/desktop.yml/badge.svg)](https://github.com/vincent-clan/verstecken/actions/workflows/desktop.yml)
 [![Pages](https://github.com/vincent-clan/verstecken/actions/workflows/pages.yml/badge.svg)](https://github.com/vincent-clan/verstecken/actions/workflows/pages.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-7de8d3.svg)](LICENSE)
 
@@ -56,6 +57,12 @@ cargo run --release -p verstecken-app --features native --bin verstecken-studio
 ```
 
 产物为 `target/release/verstecken-studio`（Windows 下带 `.exe`）。窗口图标同样由 Lumen Bloom 生成器现场绘制。
+
+桌面版归档（Windows x86_64、Linux x86_64、macOS universal `.app`）由
+[Desktop build 工作流](https://github.com/vincent-clan/verstecken/actions/workflows/desktop.yml) 构建。
+推送 `v*` 标签时会自动发布到 [GitHub Releases](https://github.com/vincent-clan/verstecken/releases)，
+并附带 `SHA256SUMS.txt`；每次工作流运行也都可以直接下载归档产物。macOS 应用仅做 ad-hoc 签名、未公证，
+首次打开请右键选择“打开”。
 
 ### 命令行
 
@@ -213,7 +220,7 @@ crates/
 assets/fonts/        OFL 许可的内嵌字体（Fraunces、Manrope、Noto Sans SC 子集）
 index.html           Trunk 入口与带加载动画的页面
 Trunk.toml           Trunk 构建配置（相对 public URL）
-.github/workflows/   CI 与 GitHub Pages 部署
+.github/workflows/   CI、桌面版构建/发布与 GitHub Pages 部署
 ```
 
 ## 开发与测试

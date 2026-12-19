@@ -10,6 +10,7 @@ shared by a native egui desktop studio and a browser app.
 [Web app](https://vincent-clan.github.io/verstecken/) · [中文](README.zh-CN.md) · [CLI](#command-line) · [Format](#format--security)
 
 [![CI](https://github.com/vincent-clan/verstecken/actions/workflows/ci.yml/badge.svg)](https://github.com/vincent-clan/verstecken/actions/workflows/ci.yml)
+[![Desktop](https://github.com/vincent-clan/verstecken/actions/workflows/desktop.yml/badge.svg)](https://github.com/vincent-clan/verstecken/actions/workflows/desktop.yml)
 [![Pages](https://github.com/vincent-clan/verstecken/actions/workflows/pages.yml/badge.svg)](https://github.com/vincent-clan/verstecken/actions/workflows/pages.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-7de8d3.svg)](LICENSE)
 
@@ -69,6 +70,12 @@ cargo run --release -p verstecken-app --features native --bin verstecken-studio
 
 The release binary is `target/release/verstecken-studio` (`.exe` on Windows). The window icon is
 painted from the same Lumen Bloom generator as the carriers.
+
+Prebuilt desktop archives for Windows x86_64, Linux x86_64, and macOS (universal `.app`) are
+built by the [Desktop build workflow](https://github.com/vincent-clan/verstecken/actions/workflows/desktop.yml).
+Pushing a `v*` tag publishes them to [GitHub Releases](https://github.com/vincent-clan/verstecken/releases)
+together with `SHA256SUMS.txt`; every workflow run also exposes them as downloadable artifacts.
+The macOS app is ad-hoc signed, not notarized — on first launch, right-click it and choose **Open**.
 
 ### Command line
 
@@ -248,7 +255,7 @@ crates/
 assets/fonts/        OFL-licensed embedded fonts (Fraunces, Manrope, Noto Sans SC subsets)
 index.html           Trunk entry + styled loading screen
 Trunk.toml           Trunk build config (relative public URL)
-.github/workflows/   CI + GitHub Pages deployment
+.github/workflows/   CI + Desktop builds/releases + GitHub Pages deployment
 ```
 
 ## Development
